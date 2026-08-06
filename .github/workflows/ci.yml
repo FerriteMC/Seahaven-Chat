@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: Seahaven-Chat
+      - uses: actions/checkout@v4
+        with:
+          repository: FerriteMC/Seahaven
+          path: Seahaven
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - run: cargo fmt --check
+        working-directory: Seahaven-Chat
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: Seahaven-Chat
+      - run: cargo test
+        working-directory: Seahaven-Chat

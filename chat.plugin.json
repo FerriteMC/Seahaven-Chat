@@ -1,0 +1,11 @@
+{
+  "name": "chat",
+  "version": "0.1.0",
+  "description": "Unsigned server-rendered chat",
+  "entry": "seahaven_event",
+  "permissions": ["log", "broadcast", "cancel_chat"],
+  "fuel_per_callback": 250000,
+  "memory_bytes": 16777216,
+  "config": { "format": "<{username}> {message}" }
+}
+
